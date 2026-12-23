@@ -10,6 +10,11 @@ engelleyip karantinaya yönlendiren bir PreToolUse hook'u.
 |---|---|
 | `CLAUDE.general.md` | `CLAUDE.md`'nin başına eklenir (repoya özel içerik korunur) |
 | `denetci.md` | `.claude/agents/denetci.md` |
+| `elestirmen.md` | `.claude/agents/elestirmen.md` (insanların göreceği çıktıya taze göz) |
+| `skills/gorev` | `.claude/skills/gorev` (tek cümlelik işi faz onayı beklemeden bitirir) |
+| `skills/ikinci-tur` | `.claude/skills/ikinci-tur` ("olmamış", "daha iyi yap" gibi geri bildirimi somutlaştırır) |
+| `skills/ekrandan` | `.claude/skills/ekrandan` (ekran görüntüsü ya da krokiden çalışır) |
+| `KURULUM-GLOBAL.md` | Kopyalanmaz; bir bilgisayarın `~/.claude` klasörüne kurulum talimatı |
 | `silme_kilidi.py` | `.claude/hooks/silme_kilidi.py` |
 | `settings.fragment.json` | `.claude/settings.json`'a merge edilir |
 | `merge_kurulum.py` | `install.sh`'in kullandığı yardımcı (kopyalanmaz) |
@@ -27,9 +32,9 @@ cd claude-workspace-kit
 ```
 
 `install.sh`:
-- `denetci.md` ve `silme_kilidi.py`'yi kopyalar.
+- `denetci.md`, `elestirmen.md`, üç skill'i ve `silme_kilidi.py`'yi kopyalar.
 - `CLAUDE.md`'nin başına genel kurallar bölümünü ekler — repoya özel içerik **asla silinmez**; script tekrar çalıştırılırsa aynı bölümü yerinde günceller (idempotent, marker: `<!-- claude-workspace-kit:start/end -->`).
-- `.claude/settings.json`'a hook girdisini **merge** eder; var olan başka hook'lara dokunmaz.
+- `.claude/settings.json`'a hook girdisini **merge** eder; var olan başka hook'lara dokunmaz. `silme_kilidi.py` zaten kayıtlıysa (ör. Windows'ta `py -3.12` ile) ikinci girdi eklemez.
 - Kurulumun sonunda `test_silme_kilidi.py`'yi hedefe **az önce kopyalanan** `silme_kilidi.py`'ye karşı otomatik çalıştırır (kendi geçici git deposunu kurup siler, hedef repoya dokunmaz) ve 51/51 sonucunu ekrana yazar — kurulumun gerçekten çalıştığını anında doğrular.
 
 Tek bağımlılık: `python3` (hook ve merge script'i için) ve `bash`.

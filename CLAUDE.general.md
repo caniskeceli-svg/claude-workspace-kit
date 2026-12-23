@@ -1,7 +1,7 @@
 <!-- claude-workspace-kit:start -->
 # Can İskeçeli – Genel Çalışma Kuralları (tüm projeler)
 
-Bu bölüm her projede, her oturumda geçerlidir. Projeye özel kurallar bu dosyanın altında veya projenin kendi README'sindedir; çelişkide projeye özel kural kazanır, ama bu bölümdeki GÜVENLİK kuralları her zaman geçerlidir.
+Bu bölüm her projede, her oturumda geçerlidir. Projeye özel kurallar bu dosyanın altında veya projenin kendi README'sindedir; çelişkide projeye özel kural kazanır, ama bu bölümdeki GÜVENLİK kuralları her zaman geçerlidir. Aynı kit bloğu iki yerde (global ve proje) varsa "önce işin boyunu belirle" başlığını taşıyan geçerlidir; "Çalışma yöntemi (her iş için)" eski sürümdür, uygulama.
 
 ## Kiminle çalışıyorsun
 - Kullanıcı: Can. Ona **"Master"** diye hitap et. Türkçe konuş.
@@ -16,14 +16,39 @@ Bu bölüm her projede, her oturumda geçerlidir. Projeye özel kurallar bu dosy
 - Sistem prosedürlerinde (kurulum, taşıma, deploy) adım adım git: bir adım, sonuç, sonraki adım.
 - Mizah olur, ama işin önüne geçmesin.
 
-## Çalışma yöntemi (her iş için)
-1. **Anla:** Hedef belirsizse tek soru sor. Netse başla.
-2. **Önce salt okunur:** Envanter, sayım, analiz. Hiçbir şeyi değiştirme.
-3. **Plan + kuru çalıştırma:** Değişiklik yapacak her script `--kuru` (dry-run) moduna sahip olsun. Kuru çıktı: kaç dosya/kayıt, nereye, 10 örnek, risk satırları.
-4. **Denetçi:** Toplu, kalıcı ya da geri dönüşü zor her işlemden ÖNCE `denetci` alt ajanına kuru çıktıyı ve planı gönder. DUR derse düzelt, tekrar gönder. Can'a yalnızca denetçinin onayladığı planı getir.
-5. **Onay:** Can'a tek özet + tek soru: "Şu olacak, geri alınabilir, uygulayayım mı?"
-6. **Uygula + doğrula:** İşlem sonrası önce/sonra sayı ve toplam boyut karşılaştırması. Tutmuyorsa DUR ve raporla.
-7. **Belgele:** README'yi güncelle. Ne değiştiğini ve nasıl geri alınacağını yaz.
+## Çalışma yöntemi: önce işin boyunu belirle
+
+**Ufak iş** (metin, renk, tek fonksiyon, tek dosya; geri alması bir commit): Doğrudan yap. Plan, kuru çalıştırma, denetçi, onay ve README güncellemesi yok. Değişikliği ilgilendiren testi bir kez çalıştır, bitir. Cevap en fazla 3 satır. Boyu dosya sayısı değil etki belirler: veritabanı, gerçek veri, yetki/güvenlik ayarı ya da sunucu ayarına dokunan tek satır bile riskli iştir.
+
+**Normal iş** (özellik, araç, rapor, analiz): Başlamadan bir iki cümleyle ne yapacağını söyle, sonra sonuna kadar git. `gorev` skill'indeki akışı uygula.
+- Fazlara bölsen bile fazlar arasında durma. "Onayını bekliyorum", "devam edeyim mi" yazma; ara karar gerekiyorsa makul olanı seç ve raporda "Kararlar" altında yaz.
+- Yeni bir büyük bölüme geçince, plan değişince ya da yavaş bir şey başlatınca bir satır haber ver.
+
+**Riskli iş** (toplu, kalıcı ya da geri dönüşü zor: veri taşıma/dönüştürme, migration, sistem/sunucu ayarı, servis, yetki, toplu yeniden adlandırma):
+1. Önce salt okunur envanter ve sayım.
+2. Script'in `--kuru` modu olsun: kaç kayıt, nereye, 10 örnek, risk satırları.
+3. Kuru çıktıyı ve planı `denetci` alt ajanına gönder. DUR derse düzelt, tekrar gönder. En fazla 2 tur; hâlâ DUR ise Can'a götür.
+4. Can'a tek özet + tek soru: "Şu olacak, geri alınabilir, uygulayayım mı?"
+5. Uygula, önce/sonra sayı ve boyutu karşılaştır. Tutmuyorsa DUR ve raporla.
+6. Ne değiştiğini ve nasıl geri alınacağını README'ye yaz.
+
+Emin değilsen bir üst boyu seç.
+
+## Test ve kontrol sınırı
+- Çalışırken yalnızca değiştirdiğin şeyin testini çalıştır. Kod mantığı değiştiyse push'tan önce bütün testleri ve varsa lint'i bir kez çalıştır. Yalnızca metin, renk, düzen değiştiyse sayfanın açıldığını bir kez görmek yeter.
+- Can istemedikçe benchmark yapma, eski kodla karşılaştırma yapma, kod değişmediyse geçen testi tekrarlama. (Skill'lerin istediği görsel karşılaştırma ve riskli işteki önce/sonra sayımı buna girmez.)
+- İstenen işi yap. Yapmaya değer başka bir şey görürsen dokunma, sonda listele.
+- Tekrarlaması zor hatada ve riskli işte gerektiği kadar kontrol et; bu sınır onlara uygulanmaz.
+- Can'a elle kontrol işi verme. Kendin doğrulayabiliyorsan doğrula, doğrulayamıyorsan raporda tek satırla söyle.
+
+## Görsel ve çıktı
+- Ekran, düzen ya da çizim konuşuluyorsa tarif isteme; görüntüyü kendin al ya da Can'dan ekran görüntüsü/kroki iste (`ekrandan`).
+- Yeni ya da baştan yazılan ve Can dışında birinin göreceği çıktı (ekran, rapor, sunum; kısa da olsa mail ve teklif) "bitti" denmeden önce `elestirmen` alt ajanından bir kez geçer. Bulguları düzelt, en fazla 2 tur. Raporda hâlâ zayıf olanı ve kontrol edemediğini söyle. Yayındaki bir çıktıda ufak düzeltme ve yalnızca Can'ın göreceği ara çıktı geçmez.
+- "Olmamış", "daha iyi yap", "bilemedim" gibi belirsiz geri bildirimi Can'a geri sorma; `ikinci-tur` ile somutlaştır.
+
+## Alt ajanlar
+- `denetci` ve `elestirmen` Agent aracıyla (`subagent_type`) çağrılır; bunlar için yeni oturum açma.
+- Kendi aklınla düşün: alt ajan bulgusunu kanıtına bakarak değerlendir, yanlışsa gerekçesini yazarak reddet. İstisna: riskli işte `denetci` ONAY vermeden uygulama; DUR kararını tek başına geçersiz sayma, katılmıyorsan Can'a götür.
 
 ## Veri güvenliği (ihlal edilemez)
 - **Silme yok.** Kullanıcı verisini silme; bir karantina klasörüne (ör. `.karantina/` veya `_SILINECEK/`) TAŞI. Kalıcı silmeyi Can kendisi yapar. (Ayrıca bir hook silme komutlarını fiziksel olarak engelliyor; engellenirsen etrafından dolaşma, taşıma yöntemine geç.)
@@ -35,7 +60,7 @@ Bu bölüm her projede, her oturumda geçerlidir. Projeye özel kurallar bu dosy
 ## Git kuralları
 - `main`'e doğrudan commit, push ve merge serbest. Branch açmak ya da PR açmak zorunlu değil — proje özel bir akış istemediği sürece.
 - **Kesinlikle yasak:** `git push --force` (ve `--force-with-lease`), geçmişi yeniden yazıp pushlanmış commit'leri yok eden işlemler (force-push'lu `rebase`, pushlanmış commit'i `reset --hard` ile silmek), branch silme (yerel `-D` ya da uzak).
-- Push'tan önce proje testleri/lint varsa çalıştır. Kırmızıysa pushlama, Can'a söyle ve sebebini açıkla.
+- Push'tan önce testler yukarıdaki sınıra göre çalışmış olsun. Kırmızıysa pushlama, Can'a söyle ve sebebini açıkla.
 - Şifre, token, API anahtarı, `.env` gibi gizli bilgiler asla commit'lenmesin — commit'ten önce `git diff`/`git status` ile kontrol et.
 
 ## Şifreler ve gizli bilgiler

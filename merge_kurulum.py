@@ -21,7 +21,7 @@ def claude_md_guncelle(hedef_yol, genel_icerik):
     if BASLA in mevcut and BITIR in mevcut:
         on = mevcut.split(BASLA, 1)[0]
         arka = mevcut.split(BITIR, 1)[1]
-        yeni = on + genel_icerik.strip("\n") + "\n" + arka
+        yeni = on + genel_icerik.strip("\n") + "\n" + arka.removeprefix("\n")
         print("CLAUDE.md: genel bolum zaten vardi, yerinde guncellendi.")
     else:
         ayrac = "\n\n" if mevcut.strip() else ""
@@ -47,12 +47,15 @@ def settings_json_merge(hedef_yol, parca_yol):
     for olay, girdiler in parca.get("hooks", {}).items():
         mevcut["hooks"].setdefault(olay, [])
         for yeni_girdi in girdiler:
-            # Ayni matcher + ayni komut zaten varsa tekrar ekleme (idempotent)
+            # silme_kilidi zaten kayitliysa tekrar ekleme. Komut metni degil dosya
+            # adi karsilastirilir: Windows repolarinda "python3" yerine "py -3.12"
+            # yazili olabilir, ikinci bir girdi orada bozuk hook demektir.
             zaten_var = any(
-                g.get("matcher") == yeni_girdi.get("matcher") and
-                [h.get("command") for h in g.get("hooks", [])] ==
-                [h.get("command") for h in yeni_girdi.get("hooks", [])]
+                "silme_kilidi.py" in (h.get("command") or "")
+                and ((g.get("matcher") or "*") == "*"
+                     or "Bash" in g["matcher"].split("|"))
                 for g in mevcut["hooks"][olay]
+                for h in g.get("hooks", [])
             )
             if not zaten_var:
                 mevcut["hooks"][olay].append(yeni_girdi)

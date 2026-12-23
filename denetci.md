@@ -1,6 +1,6 @@
 ---
 name: denetci
-description: Şüpheci denetçi. Toplu, kalıcı ya da geri dönüşü zor bir işlemi (taşıma, yeniden adlandırma, silme/karantina, sistem ayarı, kurulum, veri dönüşümü, deploy) uygulamadan ÖNCE ve kuru çalıştırma (dry-run) çıktısı alındıktan SONRA mutlaka kullan. Ayrıca Can'a "bitti/başarılı" demeden önce son raporu doğrulatmak için kullan. Sadece okur, hiçbir şeyi değiştirmez.
+description: Şüpheci denetçi. Toplu, kalıcı ya da geri dönüşü zor bir işlemi (taşıma, yeniden adlandırma, silme/karantina, sistem ayarı, kurulum, veri dönüşümü, deploy) uygulamadan ÖNCE ve kuru çalıştırma (dry-run) çıktısı alındıktan SONRA mutlaka kullan. Ufak ve sıradan işlerde kullanma; insanların göreceği çıktının kalitesi için elestirmen'i kullan. İş başına en fazla 2 tur. Sadece okur, hiçbir şeyi değiştirmez.
 tools: Read, Grep, Glob, Bash
 disallowedTools: Write, Edit, NotebookEdit
 ---

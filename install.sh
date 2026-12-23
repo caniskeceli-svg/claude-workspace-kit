@@ -9,6 +9,7 @@
 #
 # Ne yapar:
 #   - .claude/agents/denetci.md kopyalar (uzerine yazar, kit'in kaynagi dogru kabul edilir)
+#   - .claude/agents/elestirmen.md ve .claude/skills/{gorev,ikinci-tur,ekrandan} kopyalar
 #   - .claude/hooks/silme_kilidi.py kopyalar
 #   - CLAUDE.md'ye genel kurallar bolumunu EKLER (repoya-ozel icerigi SILMEZ,
 #     tekrar calistirilirsa ayni bolumu yerinde gunceller - idempotent)
@@ -17,7 +18,8 @@
 #     calistirir (kendi gecici git deposunu olusturup siler, hedef repoya
 #     dokunmaz) ve 51/51 sonucunu yazdirir.
 #
-# Hicbir sey SILMEZ, hicbir repoya-ozel dosyanin uzerine kortusuz yazmaz.
+# Repoya ozel dosyalara dokunmaz. Kit'in kendi dosyalarinin (ajanlar, skill'ler, hook)
+# hedefteki kopyasini gunceller; eski hali git gecmisinden geri gelir.
 set -euo pipefail
 
 KIT_KOK="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -36,6 +38,15 @@ mkdir -p "$HEDEF/.claude/agents" "$HEDEF/.claude/hooks"
 
 cp "$KIT_KOK/denetci.md" "$HEDEF/.claude/agents/denetci.md"
 echo "OK  .claude/agents/denetci.md"
+
+cp "$KIT_KOK/elestirmen.md" "$HEDEF/.claude/agents/elestirmen.md"
+echo "OK  .claude/agents/elestirmen.md"
+
+for beceri in gorev ikinci-tur ekrandan; do
+  mkdir -p "$HEDEF/.claude/skills/$beceri"
+  cp "$KIT_KOK/skills/$beceri/SKILL.md" "$HEDEF/.claude/skills/$beceri/SKILL.md"
+  echo "OK  .claude/skills/$beceri/SKILL.md"
+done
 
 cp "$KIT_KOK/silme_kilidi.py" "$HEDEF/.claude/hooks/silme_kilidi.py"
 chmod +x "$HEDEF/.claude/hooks/silme_kilidi.py"
